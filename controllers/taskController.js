@@ -57,9 +57,24 @@ const updateTask = (req, res) => {
   }
 };
 
+const deleteTask = (req, res) => {
+  const { id } = req.params;
+
+  const taskIndex = tasks.findIndex((t) => t.id === id);
+
+  if (taskIndex !== -1) {
+    tasks.splice(taskIndex, 1);
+
+    res.status(204).send();
+  } else {
+    res.status(404).send("not Found");
+  }
+};
+
 module.exports = {
   getTasks,
   createTasks,
   getTaskById,
   updateTask,
+  deleteTask,
 };
