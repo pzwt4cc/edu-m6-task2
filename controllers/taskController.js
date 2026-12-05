@@ -25,7 +25,41 @@ const createTasks = (req, res) => {
   res.status(201).send(newTask);
 };
 
+const getTaskById = (req, res) => {
+  const { id } = req.params;
+
+  const searchTask = tasks.find((t) => {
+    return t.id === id;
+  });
+
+  if (searchTask) {
+    res.status(200).send(searchTask);
+  } else {
+    res.status(404).send("Not Found");
+  }
+};
+
+const updateTask = (req, res) => {
+  const { id } = req.params;
+
+  const taskIndex = tasks.findIndex((t) => t.id === id);
+
+  if (taskIndex !== -1) {
+    tasks[taskIndex] = {
+      ...tasks[taskIndex],
+      ...req.body,
+      id,
+    };
+
+    res.status(200).send(tasks[taskIndex]);
+  } else {
+    res.status(404).send("Not Found");
+  }
+};
+
 module.exports = {
   getTasks,
   createTasks,
+  getTaskById,
+  updateTask,
 };
