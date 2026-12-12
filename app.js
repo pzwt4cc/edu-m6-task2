@@ -1,4 +1,6 @@
 const express = require("express");
+const { validate } = require("./middleware");
+
 const app = express();
 
 const {
@@ -8,13 +10,14 @@ const {
   updateTask,
   deleteTask,
 } = require("./controllers/taskController");
+const { validationTaskOnCreate } = require("./middleware/validate");
 
 app.use(express.json());
 
 app.get("/tasks", getTasks);
-app.post("/tasks", createTasks);
+app.post("/tasks", validationTaskOnCreate, createTasks);
 app.get("/tasks/:id", getTaskById);
-app.patch("/tasks/:id", updateTask);
+app.patch("/tasks/:id", validate.validationTaskOnUpdate, updateTask);
 app.delete("/tasks/:id", deleteTask);
 
 module.exports = app;
