@@ -1,4 +1,5 @@
 const { v4: uuidv4 } = require("uuid");
+const createError = require("http-errors");
 
 const tasks = [
   {
@@ -25,7 +26,7 @@ const createTasks = (req, res) => {
   res.status(201).send(newTask);
 };
 
-const getTaskById = (req, res) => {
+const getTaskById = (req, res, next) => {
   const { id } = req.params;
 
   const searchTask = tasks.find((t) => {
@@ -33,13 +34,13 @@ const getTaskById = (req, res) => {
   });
 
   if (searchTask) {
-    res.status(200).send(searchTask);
-  } else {
-    res.status(404).send("Not Found");
+    return res.status(200).send(searchTask);
   }
+
+  next(createError(404, "Task Not Found"));
 };
 
-const updateTask = (req, res) => {
+const updateTask = (req, res, next) => {
   const { id } = req.params;
 
   const taskIndex = tasks.findIndex((t) => t.id === id);
@@ -51,13 +52,12 @@ const updateTask = (req, res) => {
       id,
     };
 
-    res.status(200).send(tasks[taskIndex]);
-  } else {
-    res.status(404).send("Not Found");
+    return res.status(200).send(tasks[taskIndex]);
   }
+  next(createError(404, "Task Not Found"));
 };
 
-const deleteTask = (req, res) => {
+const deleteTask = (req, res, next) => {
   const { id } = req.params;
 
   const taskIndex = tasks.findIndex((t) => t.id === id);
@@ -65,10 +65,9 @@ const deleteTask = (req, res) => {
   if (taskIndex !== -1) {
     tasks.splice(taskIndex, 1);
 
-    res.status(204).send();
-  } else {
-    res.status(404).send("not Found");
+    return res.status(204).send();
   }
+  next(createError(404, "Task Not Found"));
 };
 
 module.exports = {

@@ -1,6 +1,8 @@
 const express = require("express");
 const { validate } = require("./middleware");
 
+const { errorHandler } = require("./middleware/errorHandler");
+
 const app = express();
 
 const {
@@ -19,5 +21,7 @@ app.post("/tasks", validationTaskOnCreate, createTasks);
 app.get("/tasks/:id", getTaskById);
 app.patch("/tasks/:id", validate.validationTaskOnUpdate, updateTask);
 app.delete("/tasks/:id", deleteTask);
+
+app.use(errorHandler);
 
 module.exports = app;
