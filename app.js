@@ -22,6 +22,6 @@ app.get("/tasks/:id", getTaskById);
 app.patch("/tasks/:id", validate.validationTaskOnUpdate, updateTask);
 app.delete("/tasks/:id", deleteTask);
 
-app.use(errorHandler);
+app.use(validationErrorHandler, errorHandler);
 
 module.exports = app;

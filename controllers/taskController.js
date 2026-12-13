@@ -5,7 +5,7 @@ const tasks = [
   {
     id: uuidv4(),
     body: "Repair server",
-    deadline: "2026-12-06",
+    deadline: "12-06-2026",
     isDone: false,
   },
 ];
